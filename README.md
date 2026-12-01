@@ -116,7 +116,7 @@ Axoniq Platform Framework Client is licensed under the
 
 1. Run `mvn versions:set -DnewVersion=1.x.x` to update the version in the pom files
 2. Make a PR for the new version and merge it
-3. Wait for the release to be on Maven central and publish it
+3. Wait for the release to be on Maven central and publish it. It's important to wait here until it's published! Otherwise, users will see a release until it's there.
 4. Create a Release at the current commit in GitHub with `v{version}` as tag
 5. Run `mvn versions:set -DnewVersion=1.x.x-SNAPSHOT`
 6. Make a PR for the new development version and merge it
