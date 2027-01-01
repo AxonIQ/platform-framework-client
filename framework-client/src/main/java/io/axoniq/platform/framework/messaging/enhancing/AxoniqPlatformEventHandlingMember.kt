@@ -51,6 +51,14 @@ open class AxoniqPlatformEventHandlingMember<T: Any>(open val delegate: EventHan
         return stream
     }
 
+    override fun priority(): Int {
+        return delegate.priority()
+    }
+
+    override fun <R : Any> attribute(attributeKey: String): Optional<R> {
+        return delegate.attribute(attributeKey)
+    }
+
     override fun <HT : Any> unwrap(handlerType: Class<HT>): Optional<HT> {
         if(handlerType.isInstance(this)) {
             return Optional.of(this) as Optional<HT>
