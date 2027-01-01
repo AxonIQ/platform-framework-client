@@ -150,6 +150,7 @@
                 <configuration>
                     <args>
                         <arg>-Xjsr305=strict</arg>
+                        <arg>-Xjspecify-annotations=warn</arg>
                         <arg>-java-parameters</arg>
                     </args>
                     <compilerPlugins>

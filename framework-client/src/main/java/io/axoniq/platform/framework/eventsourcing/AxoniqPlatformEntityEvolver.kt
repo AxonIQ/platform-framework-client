@@ -55,7 +55,7 @@ class AxoniqPlatformEntityEvolver<E : Any>(
     /** Tiny mutable holder so we can advance the index without re-putting a Long resource each call. */
     class LongCounter(var value: Long = 0)
 
-    override fun evolve(entity: E, event: EventMessage, context: ProcessingContext): E {
+    override fun evolve(entity: E?, event: EventMessage, context: ProcessingContext): E? {
         val maxIndex = context.getResource(MAX_INDEX)
         if (maxIndex != null) {
             val counter = context.computeResourceIfAbsent(INDEX_COUNTER) { LongCounter() }
