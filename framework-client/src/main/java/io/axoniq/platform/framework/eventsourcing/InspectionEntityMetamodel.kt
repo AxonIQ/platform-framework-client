@@ -33,7 +33,7 @@ class InspectionEntityMetamodel<E : Any>(
 
     private val hookEvolver = AxoniqPlatformEntityEvolver(delegate)
 
-    override fun evolve(entity: E, event: EventMessage, context: ProcessingContext): E =
+    override fun evolve(entity: E?, event: EventMessage, context: ProcessingContext): E? =
             hookEvolver.evolve(entity, event, context)
 
     override fun entityType(): Class<E> = delegate.entityType()
